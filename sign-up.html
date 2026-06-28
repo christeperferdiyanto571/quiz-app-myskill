@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySkill Professional Quiz - Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    
+    <!-- registration form -->
+    <div class="login_form card">
+        <form class="form" id="form" onsubmit="submitForm()">
+            <h1 class="title">Create an Account</h1>
+            <p class="subtitle">Register to start your assessment.</p>
+            
+            <div class="inputs">
+                <div class="inputf">
+                    <label class="label">Full Name</label>
+                    <input type="text" class="input" id="sName" placeholder="Chris F." required />
+                </div>
+                <div class="inputf">
+                    <label class="label">Registration ID</label>
+                    <input type="text" class="input" id="sRoll" placeholder="e.g. MYSKILL-001" required />
+                </div>
+                <div class="inputf">
+                    <label class="label">Email Address</label>
+                    <input type="email" class="input" id="sEmail" placeholder="m.chris@example.com" required />
+                </div>
+                <div class="inputf">
+                    <label class="label">Password</label>
+                    <input type="password" class="input" id="sPass" placeholder="••••••••" required />
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+            <div class="text" style="text-align: center; margin-top: 1rem;">
+                Already have an account? <a href="index.html">Sign In</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

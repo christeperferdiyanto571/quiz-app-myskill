@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySkill Professional Quiz</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    
+    <!-- login form -->
+    <div class="login_form card">
+        <div class="form">
+            <h1 class="title">Sign in to Quiz</h1>
+            <p class="subtitle">Please enter your details to continue.</p>
+            
+            <div class="inputs">
+                <div class="inputf">
+                    <label class="label">Email Address</label>
+                    <input type="email" class="input" id="uEmail" placeholder="m.chris@example.com" />
+                </div>
+                <div class="inputf">
+                    <label class="label">Password</label>
+                    <input type="password" class="input" id="uPass" placeholder="••••••••" />
+                </div>
+            </div>
+            
+            <div class="hideBtn">
+                <button type="button" class="btn btn-primary" onclick="loginForm()">Sign In</button>
+                <div class="text">
+                    Don't have an account? <a href="sign-up.html">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- info box quiz -->
+    <div class="info_box card" style="display: none;">
+        <div class="info-title">Quiz Rules & Guidelines</div>
+        <div class="info-list">
+            <div class="info"><span>1.</span> You have exactly <strong>15 seconds</strong> for each question.</div>
+            <div class="info"><span>2.</span> You cannot select any option once time goes off.</div>
+            <div class="info"><span>3.</span> You cannot exit the quiz while you're playing.</div>
+            <div class="info"><span>4.</span> Minimizing the screen or switching tabs will result in disqualification.</div>
+            <div class="info"><span>5.</span> You'll get points based on your correct answers.</div>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-outline quit" onclick="quit()">Exit</button>
+            <button class="btn btn-primary restart" onclick="enterQuiz()">Continue</button>
+        </div>
+    </div>
+
+    <!-- start quiz button -->
+    <div class="startBtn" style="display: none;">
+        <button class="btn btn-primary" onclick="startQuiz()">Start Quiz Now</button>
+    </div>
+
+    <!-- Tampilkan quiz soal -->
+    <div class="quiz_container card" style="display: none;">
+        <!-- header quiz -->
+        <header class="quiz-header">
+            <div class="quiz_title">Frontend Assessment</div>
+            <div class="count_down">
+                <span class="timer-label">Time Left</span>
+                <span id="timer" class="timer-badge">15</span>
+            </div>
+        </header>
+
+        <!-- main quiz content -->
+        <main id="quizHidden" class="quiz-body">
+            <div id="qustionsContainer"></div>
+        </main>
+
+        <!-- button pertanyaan selanjutnya -->
+        <footer class="quiz-footer">
+            <div class="qustion_Count">
+                Question <span id="qustionNo">1</span> of <span>10</span>
+            </div>
+            <div class="next_Btn">
+                <button class="btn btn-primary" onclick="renderQuestions()">Next Question</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- result box -->
+    <div class="result_box card" style="display: none;">
+        <div class="icon-success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <div class="complete_text">Assessment Completed</div>
+        <div class="score_text"></div>
+        
+        <!-- Re-using existing JS logic classes but making it look cleaner -->
+        <div class="circular-progress" style="display: none;">
+            <span class="progress-value">0%</span>
+        </div>
+        
+        <div class="buttons" style="margin-top: 2rem;">
+            <button class="btn btn-primary quit" onclick="quit()">Return Home</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
